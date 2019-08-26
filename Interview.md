@@ -82,7 +82,7 @@
 
       1. 普通集群模式
          
-          ![img](/Interview.assets/36cafe76057683333bd6cf6a427836270c8.jpg)
+          ![img](../Interview.assets/36cafe76057683333bd6cf6a427836270c8.jpg)
 
 
 
@@ -94,14 +94,7 @@
 
 2. 镜像集群模式
 
-![img](/Interview.assets/10297697-95bcf8e25c194150.webp)
-
-     ![img](/Interview.assets/3cc42145701466053a93869e808733f62df.jpg)
-     
-     
-     ![img](\Interview.assets\3cc42145701466053a93869e808733f62df.jpg)
-
-![img](%5CInterview.assets%5C10297697-95bcf8e25c194150.webp)
+   ![img](../Interview.assets/10297697-95bcf8e25c194150.webp)
 
 这种模式，才是所谓的rabbitmq的高可用模式，跟普通集群模式不一样的是，创建的queue，无论元数据还是queue里的消息都会存在于多个实例上，然后每次写消息到queue的时候，都会自动把消息到多个实例的queue里进行消息同步。
 这样的话，好处在于，你任何一个机器宕机了，没事儿，别的机器都可以用。坏处在于，第一，这个性能开销也太大了吧，消息同步所有机器，导致网络带宽压力和消耗很重！第二，这么玩儿，就没有扩展性可言了，如果某个queue负载很重，你加机器，新增的机器也包含了这个queue的所有数据，并没有办法线性扩展你的queue
